@@ -54,7 +54,7 @@ Leader is `<Space>`; local leader (filetype-specific keys) is `\`. Press any pre
 | `K` | Hover: type info and docs |
 | `gd` `gD` `grr` `gri` `grt` `gO` | Definition, declaration, references, implementations, type definition, symbols |
 | `grn` / `gra` | Rename / code action |
-| `[d` `]d` / `<C-w>d` | Prev/next diagnostic / show diagnostic |
+| `[d` `]d` / `<Space>d` | Prev/next diagnostic (shows its full message) / full messages for this line |
 | `<Space>cf` | Format |
 | `<Space>g…` | Git: `s` status (`<C-s>` stage/unstage, `<C-x>` discard), `c` commit, `a` amend, `b` branches, `l`/`L` log, `h` stage hunk, `r` reset hunk, `p` preview, `k` blame line, `K` blame file, `d` diff, `P` push, `F` pull |
 | `]h` `[h` / `ih` | Next/prev git hunk / hunk text object |

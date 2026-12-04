@@ -49,6 +49,9 @@ end, { desc = "Toggle inlay hints" })
 map("n", "<leader>td", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
+map("n", "<leader>d", function()
+  vim.diagnostic.open_float { scope = "line" }
+end, { desc = "Diagnostics on this line (full text)" })
 map("n", "<leader>tw", function()
   vim.wo.wrap = not vim.wo.wrap
 end, { desc = "Toggle line wrap" })

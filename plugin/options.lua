@@ -60,9 +60,17 @@ vim.diagnostic.config {
   severity_sort = true,
   underline = true,
   update_in_insert = false,
-  -- Message at the end of the line. Full text: <C-w>d (or ]d / [d to jump to it).
+  -- Message at the end of the line. Full text: <Space>d, or ]d / [d to jump to it.
   virtual_text = { spacing = 2, source = "if_many" },
   float = { source = "if_many" },
+  -- ]d / [d also pop up the full message of the diagnostic they land on
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then
+        vim.diagnostic.open_float { bufnr = bufnr, scope = "cursor", focus = false }
+      end
+    end,
+  },
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = "󰅚",
