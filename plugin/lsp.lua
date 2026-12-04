@@ -19,7 +19,7 @@ local servers = {
   -- Other languages
   "lua_ls",
   "gopls",
-  "rust_analyzer",
+  "rust_analyzer", -- from rustup, not Mason: `rustup component add rust-analyzer clippy`
   "pyrefly",
   "tombi", -- TOML (Cargo.toml, pyproject.toml, ...): completion, schema checks, formatting
   -- Prose
@@ -29,7 +29,16 @@ local servers = {
 local tools = { "stylua", "oxfmt" } -- formatters run by conform (plugin/format.lua)
 
 require("mason").setup()
-require("mason-lspconfig").setup { ensure_installed = servers, automatic_enable = false }
+-- Mason installs every server except those that come with a language toolchain:
+-- rust-analyzer is installed per toolchain by rustup, so it always matches the
+-- Rust version (and rust-toolchain.toml) of the project, as its docs recommend.
+local from_toolchain = { rust_analyzer = true }
+require("mason-lspconfig").setup {
+  ensure_installed = vim.tbl_filter(function(s)
+    return not from_toolchain[s]
+  end, servers),
+  automatic_enable = false,
+}
 
 -- Install formatters that aren't language servers
 local registry = require "mason-registry"
@@ -49,15 +58,10 @@ require("lazydev").setup {
 
 -- Server overrides --------------------------------------------------------
 
--- Rust: run Clippy instead of plain `cargo check` when you save, so its lints show up
--- as diagnostics (with quick fixes via gra). Needs `rustup component add clippy`.
-vim.lsp.config("rust_analyzer", {
-  settings = {
-    ["rust-analyzer"] = {
-      check = { command = "clippy" },
-    },
-  },
-})
+-- Rust: rust-analyzer runs `cargo check` on save (its default). Clippy is not
+-- switched on here. Note: a project's rust-analyzer.toml can't change this:
+-- rust-analyzer reads check.command without project context (flycheck(None)),
+-- so only editor settings or ~/.config/rust-analyzer/rust-analyzer.toml apply.
 
 vim.lsp.config("vtsls", {
   settings = {
