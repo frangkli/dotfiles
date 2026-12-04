@@ -58,10 +58,14 @@ require("lazydev").setup {
 
 -- Server overrides --------------------------------------------------------
 
--- Rust: rust-analyzer runs `cargo check` on save (its default). Clippy is not
--- switched on here. Note: a project's rust-analyzer.toml can't change this:
--- rust-analyzer reads check.command without project context (flycheck(None)),
--- so only editor settings or ~/.config/rust-analyzer/rust-analyzer.toml apply.
+-- Rust: run Clippy instead of `cargo check` on save, in every Cargo project.
+-- Which lints apply still comes from each repo ([lints.clippy] in Cargo.toml,
+-- clippy.toml), and a pinned rust-toolchain.toml uses that toolchain's Clippy.
+-- (This has to be an editor setting: rust-analyzer ignores a project's
+-- rust-analyzer.toml for check.command.)
+vim.lsp.config("rust_analyzer", {
+  settings = { ["rust-analyzer"] = { check = { command = "clippy" } } },
+})
 
 vim.lsp.config("vtsls", {
   settings = {
