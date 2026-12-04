@@ -21,6 +21,7 @@ local servers = {
   "gopls",
   "rust_analyzer",
   "pyrefly",
+  "tombi", -- TOML (Cargo.toml, pyproject.toml, ...): completion, schema checks, formatting
   -- Prose
   "marksman", -- markdown links and headings
   "harper_ls", -- grammar checker for prose (off for now; uncomment to re-enable)

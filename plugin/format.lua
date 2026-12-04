@@ -17,6 +17,7 @@ require("conform").setup {
     astro = web,
     svelte = web,
     lua = { "stylua" },
+    toml = { "tombi" },
     ["_"] = { "trim_whitespace", lsp_format = "prefer" }, -- everything else
   },
   formatters = {
