@@ -49,6 +49,16 @@ require("lazydev").setup {
 
 -- Server overrides --------------------------------------------------------
 
+-- Rust: run Clippy instead of plain `cargo check` when you save, so its lints show up
+-- as diagnostics (with quick fixes via gra). Needs `rustup component add clippy`.
+vim.lsp.config("rust_analyzer", {
+  settings = {
+    ["rust-analyzer"] = {
+      check = { command = "clippy" },
+    },
+  },
+})
+
 vim.lsp.config("vtsls", {
   settings = {
     typescript = {
