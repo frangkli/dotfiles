@@ -30,6 +30,7 @@ age = "latest"
 "github:entireio/cli" = "latest" # ships entire and git-remote-entire, which git needs for entire:// remotes
 
 [settings]
+minimum_release_age = "0s" # install new releases the day they ship; mise defaults to a 24h wait
 # Our checkouts and worktrees; an untrusted repo config breaks every shim in its folder.
 # Third-party clones go under ~/.cache/clones instead (global AGENTS.md).
 trusted_config_paths = ["~/workspace", "~/.t3/worktrees"]
