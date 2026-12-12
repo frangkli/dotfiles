@@ -1,2 +1,3 @@
 enter_accept = true
+bind_up_arrow = false
 update_check = false # mise handles updates
