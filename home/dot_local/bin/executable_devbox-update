@@ -22,6 +22,13 @@ mise self-update --yes
 mise upgrade
 # mise upgrades uv itself; the Pythons uv downloaded need their own upgrade.
 uv python upgrade
+# Open Collider stores private projects in ignored directories inside the checkout.
+(
+  cd "$HOME/.local/share/open-collider"
+  git fetch origin main
+  git merge --ff-only --no-overwrite-ignore FETCH_HEAD
+  uv pip install --python .venv/bin/python --upgrade -e .
+)
 vp upgrade
 vp env default "$node_latest" "pnpm@$pnpm_latest"
 # Portless's root service records the node and portless paths at install time.
