@@ -27,7 +27,7 @@ uv python upgrade
   cd "$HOME/.local/share/open-collider"
   git fetch origin main
   git merge --ff-only --no-overwrite-ignore FETCH_HEAD
-  uv pip install --python .venv/bin/python --upgrade -e .
+  uv pip install --python .venv/bin/python --upgrade -e '.[api]' 'anthropic<1'
 )
 vp upgrade
 vp env default "$node_latest" "pnpm@$pnpm_latest"

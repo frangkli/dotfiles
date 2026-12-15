@@ -9,5 +9,6 @@ if [ ! -d "$dir/.git" ]; then
 fi
 cd "$dir"
 if [ ! -x .venv/bin/python ]; then uv venv --python 3.12; fi
-uv pip install --python .venv/bin/python -e .
+# Open Collider passes temperature, which the Anthropic SDK removed in 1.0.
+uv pip install --python .venv/bin/python -e '.[api]' 'anthropic<1'
 {{ end -}}
