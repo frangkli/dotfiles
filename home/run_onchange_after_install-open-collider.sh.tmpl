@@ -1,0 +1,14 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/sh -l
+# Runs after mise installs uv. The fstack skill uses the checkout's prompts and Python helpers.
+set -e
+umask 077
+dir="$HOME/.local/share/open-collider"
+if [ ! -d "$dir/.git" ]; then
+  git clone --depth 1 https://github.com/CL-ML/open-collider.git "$dir"
+fi
+cd "$dir"
+if [ ! -x .venv/bin/python ]; then uv venv --python 3.12; fi
+# Open Collider passes temperature, which the Anthropic SDK removed in 1.0.
+uv pip install --python .venv/bin/python -e '.[api]' 'anthropic<1'
+{{ end -}}
