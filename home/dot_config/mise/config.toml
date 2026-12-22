@@ -1,3 +1,8 @@
 [tools]
 codex = { version = "latest", minimum_release_age = "0d" }
 claude-code = { version = "latest", minimum_release_age = "0d" }
+
+[tools."github:voidzero-dev/vite-plus"]
+version = "latest"
+postinstall = '"$MISE_TOOL_INSTALL_PATH/vp" env setup --refresh'
+install_env = { CI = "1", VP_SELF_SETUP_NO_MODIFY_PATH = "1" }
