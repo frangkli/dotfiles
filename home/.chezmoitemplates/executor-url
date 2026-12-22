@@ -1,0 +1,4 @@
+{{- if not (regexMatch "^[a-zA-Z0-9_-]+$" .executorConnectionId) -}}
+{{- fail "Expected the Executor connection ID only. Run chezmoi init --prompt to change it." -}}
+{{- end -}}
+https://mcp.executor.sh/mcp?connection={{ .executorConnectionId }}

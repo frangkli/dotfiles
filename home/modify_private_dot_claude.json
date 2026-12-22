@@ -1,0 +1,9 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := .chezmoi.stdin | default "{}" | mustFromJson -}}
+{{- $executor := dict "type" "http" "url" (includeTemplate "executor-url" . | trim) -}}
+{{- if deepEqual (dig "mcpServers" "executor" nil $current) $executor -}}
+{{- .chezmoi.stdin -}}
+{{- else -}}
+{{- $settings := dict "mcpServers" (dict "executor" $executor) -}}
+{{- list $current $settings | jq ".[0] * .[1]" | first | toPrettyJson -}}
+{{- end -}}
