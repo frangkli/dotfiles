@@ -1,5 +1,4 @@
 sourceDir = {{ .chezmoi.workingTree | quote }}
-umask = 0o022
 
 [data]
     name = {{ promptStringOnce . "name" "Full name for Git commits" | quote }}
