@@ -3,6 +3,7 @@
 {
   "attribution": { "commit": "", "pr": "", "sessionUrl": false },
   "env": {
+    "DISABLE_AUTOUPDATER": "1",
     "DISABLE_TELEMETRY": "1",
     "DISABLE_ERROR_REPORTING": "1",
     "GIT_EDITOR": "true",

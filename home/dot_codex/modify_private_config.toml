@@ -1,5 +1,7 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- $settings := fromToml `
+check_for_update_on_startup = false
+
 [analytics]
 enabled = false
 
