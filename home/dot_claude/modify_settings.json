@@ -1,0 +1,20 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $settings := fromJson `
+{
+  "attribution": { "commit": "", "pr": "", "sessionUrl": false },
+  "env": {
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "GIT_EDITOR": "true",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GH_PROMPT_DISABLED": "1"
+  },
+  "hooks": {
+    "PreToolUse": [{ "matcher": "^Bash$", "hooks": [{ "type": "command", "command": "atuin hook claude-code" }] }],
+    "PostToolUse": [{ "matcher": "^Bash$", "hooks": [{ "type": "command", "command": "atuin hook claude-code" }] }],
+    "PostToolUseFailure": [{ "matcher": "^Bash$", "hooks": [{ "type": "command", "command": "atuin hook claude-code" }] }]
+  }
+}
+` -}}
+{{- $current := .chezmoi.stdin | default "{}" | fromJson -}}
+{{- list $current $settings | jq ".[0] * .[1]" | first | toPrettyJson -}}

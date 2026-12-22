@@ -1,0 +1,23 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $settings := fromToml `
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false
+
+[shell_environment_policy.set]
+GIT_EDITOR = "true"
+GIT_TERMINAL_PROMPT = "0"
+GH_PROMPT_DISABLED = "1"
+
+[[hooks.PreToolUse]]
+matcher = "^Bash$"
+hooks = [{ type = "command", command = "atuin hook codex" }]
+
+[[hooks.PostToolUse]]
+matcher = "^Bash$"
+hooks = [{ type = "command", command = "atuin hook codex" }]
+` -}}
+{{- $current := .chezmoi.stdin | default "" | fromToml -}}
+{{- list $current $settings | jq ".[0] * .[1]" | first | toToml -}}
