@@ -3,6 +3,7 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 [data]
     name = {{ promptStringOnce . "name" "Full name for Git commits" | quote }}
     email = {{ promptStringOnce . "email" "Email for Git commits" | quote }}
+    githubUser = {{ promptStringOnce . "githubUser" "GitHub username" | quote }}
 
 [add]
     secrets = "error"

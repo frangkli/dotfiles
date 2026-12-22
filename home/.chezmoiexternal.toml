@@ -1,0 +1,5 @@
+["workspace/fstack"]
+type = "git-repo"
+url = "https://github.com/{{ .githubUser }}/fstack.git"
+clone.args = ["--branch", "next", "--single-branch"]
+pull.args = ["--ff-only"]
