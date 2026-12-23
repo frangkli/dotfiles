@@ -2,6 +2,9 @@
 {{- $settings := fromJson `
 {
   "attribution": { "commit": "", "pr": "", "sessionUrl": false },
+  "disableClaudeAiConnectors": true,
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
   "env": {
     "DISABLE_AUTOUPDATER": "1",
     "DISABLE_TELEMETRY": "1",
