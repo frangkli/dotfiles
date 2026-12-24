@@ -16,15 +16,7 @@ enabled = false
 GIT_EDITOR = "true"
 GIT_TERMINAL_PROMPT = "0"
 GH_PROMPT_DISABLED = "1"
-
-[[hooks.PreToolUse]]
-matcher = "^Bash$"
-hooks = [{ type = "command", command = "atuin hook codex" }]
-
-[[hooks.PostToolUse]]
-matcher = "^Bash$"
-hooks = [{ type = "command", command = "atuin hook codex" }]
 ` -}}
 {{- $_ := set $settings "mcp_servers" (dict "executor" (dict "url" (includeTemplate "executor-url" . | trim))) -}}
 {{- $current := .chezmoi.stdin | default "" | fromToml -}}
-{{- list $current $settings | toJson | fromJson | jq (includeTemplate "merge-settings.jq") | first | toToml -}}
+{{- list $current $settings | toJson | fromJson | jq ".[0] * .[1]" | first | toToml -}}

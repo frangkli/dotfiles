@@ -1,0 +1,16 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $settings := fromJson `
+{
+  "hooks": {
+    "PreToolUse": [{ "matcher": "^Bash$", "hooks": [{ "type": "command", "command": "atuin hook codex" }] }],
+    "PostToolUse": [{ "matcher": "^Bash$", "hooks": [{ "type": "command", "command": "atuin hook codex" }] }]
+  }
+}
+` -}}
+{{- $current := .chezmoi.stdin | default "{}" | fromJson -}}
+{{- $merged := list $current $settings | jq (includeTemplate "merge-settings.jq") | first -}}
+{{- if eq (toJson $current) (toJson $merged) -}}
+{{- .chezmoi.stdin -}}
+{{- else -}}
+{{- toPrettyJson $merged -}}
+{{- end -}}
