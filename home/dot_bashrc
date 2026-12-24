@@ -2,6 +2,7 @@ case $- in *i*) ;; *) return ;; esac
 if [[ -n ${CLAUDECODE:-}${CODEX_THREAD_ID:-} ]]; then return; fi
 
 export EDITOR=nvim
+export AGY_CLI_DISABLE_AUTO_UPDATE=true
 set -o vi
 
 if [[ -f ~/.config/vite-plus/env ]]; then . ~/.config/vite-plus/env; fi

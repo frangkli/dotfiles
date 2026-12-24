@@ -1,6 +1,7 @@
 [tools]
 codex = { version = "latest", minimum_release_age = "0d" }
 claude-code = { version = "latest", minimum_release_age = "0d" }
+agy = { version = "latest", minimum_release_age = "0d" }
 
 [tools."github:voidzero-dev/vite-plus"]
 version = "latest"
