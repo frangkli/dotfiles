@@ -1,0 +1,24 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $settings := fromJson `
+{
+  "requireConnectDeviceApproval": true,
+  "defaultThreadEnvMode": "worktree",
+  "addProjectBaseDirectory": "~/workspace",
+  "defaultAutoPull": true,
+  "pullRequestMergeMethod": "squash",
+  "sourceControlWritingStyle": { "mode": "conventional_commits" },
+  "removeAgentCreditsOnMerge": true,
+  "reviewGuidesEnabled": true,
+  "autoResumeLimitedThreads": true,
+  "snoozeLimitedThreads": true,
+  "sidebarAutoSettleAfterDays": null,
+  "backgroundActivity": { "schemaVersion": 1, "profile": "performance" }
+}
+` -}}
+{{- $current := .chezmoi.stdin | default "{}" | fromJson -}}
+{{- $merged := list $current $settings | jq ".[0] * .[1]" | first -}}
+{{- if eq (toJson $current) (toJson $merged) -}}
+{{- .chezmoi.stdin -}}
+{{- else -}}
+{{- toPrettyJson $merged -}}
+{{- end -}}

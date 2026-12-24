@@ -7,3 +7,7 @@ agy = { version = "latest", minimum_release_age = "0d" }
 version = "latest"
 postinstall = '"$MISE_TOOL_INSTALL_PATH/vp" env setup --refresh'
 install_env = { CI = "1", VP_SELF_SETUP_NO_MODIFY_PATH = "1" }
+
+[settings]
+# mise refuses to run in a checkout whose config is untrusted.
+trusted_config_paths = ["~/workspace", "~/.t3/worktrees"]

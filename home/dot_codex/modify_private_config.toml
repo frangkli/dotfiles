@@ -1,6 +1,10 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- $settings := fromToml `
 check_for_update_on_startup = false
+web_search = "live"
+
+[features]
+memories = true
 
 [analytics]
 enabled = false
