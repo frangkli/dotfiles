@@ -5,6 +5,8 @@ web_search = "live"
 
 [features]
 memories = true
+remote_plugin = false
+apps = false
 
 [analytics]
 enabled = false
