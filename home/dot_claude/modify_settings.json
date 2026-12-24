@@ -21,4 +21,4 @@
 }
 ` -}}
 {{- $current := .chezmoi.stdin | default "{}" | fromJson -}}
-{{- list $current $settings | jq ".[0] * .[1]" | first | toPrettyJson -}}
+{{- list $current $settings | jq (includeTemplate "merge-settings.jq") | first | toPrettyJson -}}

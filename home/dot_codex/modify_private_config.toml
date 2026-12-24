@@ -23,4 +23,4 @@ hooks = [{ type = "command", command = "atuin hook codex" }]
 ` -}}
 {{- $_ := set $settings "mcp_servers" (dict "executor" (dict "url" (includeTemplate "executor-url" . | trim))) -}}
 {{- $current := .chezmoi.stdin | default "" | fromToml -}}
-{{- list $current $settings | jq ".[0] * .[1]" | first | toToml -}}
+{{- list $current $settings | toJson | fromJson | jq (includeTemplate "merge-settings.jq") | first | toToml -}}
