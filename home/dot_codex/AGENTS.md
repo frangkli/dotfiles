@@ -12,6 +12,13 @@ Use `agent-browser` to test or inspect pages in a real browser. Run
 `agent-browser skills get core` before first use, and close your session when
 done.
 
+## Previews
+
+I open running apps from my Mac and iPhone over Tailscale, so `localhost` links
+don't work for me. When I ask to see an app, publish it with
+`tailscale serve --bg --https=<free port> <app port>` and send me the `https://`
+link once it loads.
+
 ## Heavy jobs
 
 Run all-core work (fuzzing, mutation tests, large builds, benchmarks) in a
