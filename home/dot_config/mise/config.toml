@@ -8,6 +8,17 @@ version = "latest"
 postinstall = '"$MISE_TOOL_INSTALL_PATH/vp" env setup --refresh'
 install_env = { CI = "1", VP_SELF_SETUP_NO_MODIFY_PATH = "1" }
 
+# mise can't find Boat in its publisher's GitHub releases, so ask Boat for the current version.
+[tools."http:boat"]
+version = "latest"
+version_list_url = "https://boat.dev/api/boat/cli/version?platform=linux-x64&channel=prod"
+version_regex = '"version":\s*"(\d+\.\d+\.\d+)"'
+url = "https://github.com/ariana-dot-dev/agent-server/releases/download/boat-cli-v{{ version }}/boat-linux-x64"
+bin = "boat"
+
+[env]
+BOAT_NO_UPDATE = "1"
+
 [settings]
 # mise refuses to run in a checkout whose config is untrusted.
 trusted_config_paths = ["~/workspace", "~/.t3/worktrees"]
