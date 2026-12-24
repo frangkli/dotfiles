@@ -8,6 +8,11 @@ version = "latest"
 postinstall = '"$MISE_TOOL_INSTALL_PATH/vp" env setup --refresh'
 install_env = { CI = "1", VP_SELF_SETUP_NO_MODIFY_PATH = "1" }
 
+# The npm package includes the usage guide that `agent-browser skills` reads. The plain binary doesn't.
+[tools."npm:agent-browser"]
+version = "latest"
+postinstall = '"$MISE_TOOL_INSTALL_PATH/node_modules/.bin/agent-browser" install'
+
 # mise can't find Boat in its publisher's GitHub releases, so ask Boat for the current version.
 [tools."http:boat"]
 version = "latest"
