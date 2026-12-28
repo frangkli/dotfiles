@@ -11,6 +11,9 @@
 	algorithm = histogram
 [merge]
 	conflictStyle = zdiff3
+[merge "mergiraf"]
+	name = Mergiraf
+	driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y --path-name=%P -l %L
 [rerere]
 	enabled = true
 [push]

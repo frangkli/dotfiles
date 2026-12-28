@@ -1,0 +1,11 @@
+{{ if lookPath "mergiraf" -}}
+{{ output "mergiraf" "languages" "--gitattributes" | trim }}
+
+# Keep generated dependency locks on Git's usual merge path.
+*.lock !merge
+*.lock.* !merge
+*-lock.* !merge
+npm-shrinkwrap.json !merge
+go.sum !merge
+go.work.sum !merge
+{{ end -}}

@@ -13,6 +13,8 @@ Omit agent signatures and session links from issues and comments.
   to investigate system calls and `hyperfine` for repeatable CLI benchmarks.
 - Check shell scripts with `shellcheck` and GitHub Actions workflows with
   `actionlint` when applicable.
+- When Git prints `mergiraf review <id>`, run each review command and
+  check that the combined changes preserve both branches’ intent before pushing.
 - Node comes from `vp`, Python from `uv` and Rust from `rustup`. Prefer
   native project commands and existing task runners.
 - Pin project tools in the repo. For one-offs, use `mise x`, `uvx` or
