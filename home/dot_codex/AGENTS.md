@@ -1,5 +1,23 @@
 Omit agent signatures and session links from issues and comments.
 
+## Command line
+
+- Prefer `rg` for text, `fd` for files and `ast-grep` for structural searches
+  and rewrites. Both `rg` and `fd` skip hidden and ignored files by default.
+  Include them when relevant. Use `git grep` to search tracked files.
+- Prefer JSON output and filter it with `jq`. Use `yq` for YAML and TOML.
+  Use DuckDB for large CSV, JSONL and Parquet datasets.
+- Filter large results at the source. Select fields, limit rows or aggregate
+  before bringing the output into context.
+- Use `ss`, `lsof` and `pstree` to diagnose port and process issues, `strace`
+  to investigate system calls and `hyperfine` for repeatable CLI benchmarks.
+- Check shell scripts with `shellcheck` and GitHub Actions workflows with
+  `actionlint` when applicable.
+- Node comes from `vp`, Python from `uv` and Rust from `rustup`. Prefer
+  native project commands and existing task runners.
+- Pin project tools in the repo. For one-offs, use `mise x`, `uvx` or
+  `comma` instead of installing tools globally.
+
 ## Connected services
 
 Prefer Executor. For pagination or cross-service work, default to
