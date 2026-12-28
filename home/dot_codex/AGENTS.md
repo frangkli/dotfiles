@@ -17,6 +17,8 @@ Omit agent signatures and session links from issues and comments.
   native project commands and existing task runners.
 - Pin project tools in the repo. For one-offs, use `mise x`, `uvx` or
   `comma` instead of installing tools globally.
+- Change this machine's setup only when I ask. Make those changes in
+  `~/workspace/devbox` or `~/workspace/dotfiles`.
 
 ## Connected services
 
