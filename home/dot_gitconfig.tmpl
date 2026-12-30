@@ -5,6 +5,9 @@
 	defaultBranch = main
 [core]
 	untrackedCache = true
+[hook "betterleaks"]
+	event = pre-commit
+	command = betterleaks git --staged --redact --no-banner
 [status]
 	showStash = true
 [diff]
